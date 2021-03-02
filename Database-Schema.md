@@ -1,6 +1,6 @@
 Schema of the SQLAlchemy database
 
-[[https://github.com/lettemax/zipnodes/blob/main/db_schema.png]]
+
 
 ## `Nodes`
 | column name | data type | details               |
