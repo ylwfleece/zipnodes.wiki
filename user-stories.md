@@ -307,7 +307,8 @@ As a logged in user, I want to see a feed of relevant data on the site's main pa
     * And I'm on the main feed '/'
      * Then I will see all open orders from nonprofits in my zip code w/ links to their profiles
 
-TENTATIVE:
+
+# Bonus / nice-to-have
 
 # Search for nonprofits and nodes
 
