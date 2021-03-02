@@ -2,17 +2,17 @@
 
 ---
 
-As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private experience.
+As an unauthorized user, I want to be able to login to the website via a form, so that I can access my secure experience.
 
 ## Login Questions
 
 - Will the user enter a username or an email address to login?
 
-  - User will login via email and password / type indicator (nonprofit / individual)
+  - User will login via email and password / type indicator (nonprofit / node)
 
 - What routes should we use for login?
 
-  - Individual will login via /login/individual route
+  - Node will login via /login/node route
   - Nonprofit will login via /login/nonprofit route
 
 - Where should the user be redirected after login?
@@ -62,7 +62,7 @@ As an unauthorized user, I want to be able to login to the website via a form, s
    - **When** I refresh the homepage at the "/" route
    - **Then** I will still be logged in
 
-6. **Given** that I am an unathorized user
+6. **Given** that I am an unauthorized user
    - **When** I am at the "/login" route
    - **Then** I can click a button to register an account at the "/register" route
 
@@ -207,152 +207,125 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
 
 # Posts
 
-As a logged-in nonprofit, I want to be able to post needs to the website via a form. As a logged-in individual, I want to be able to post requests to the website via a form.
+As a logged-in nonprofit, I want to be able to post orders and reviews to the website via a form. As a logged-in node, I want to be able to apply to fill orders and post reviews via a form. 
 
 ## Questions
  * What routes will be used for posting?
-    * The `/needs/new` route will be used for posting needs (by nonprofits)
-    * The `/requests/new` route will be used for posting needs (by individuals)
+    * The `/orders/new` route will be used for posting orders (by nonprofits)
+     * `/orders` to post to database
+    * The `/applications/new` route will be used for posting applications (by nodes)
+     * `/applications` to post to database
+    * The `/reviews/new` route will be used for posting reviews (by nonprofits/nodes)
+     * `/reviews/` to post to database
  * What content will the post display?
-    * Need: description of the need
-    * Requests: information needed by nonprofit to accept/reject request
-
-## Acceptance Criteria
- 2. Given that I'm a logged-out user and
-    * When I'm on the `/posts/new` route
-    * Then I will receive an error that notifies me that I need to be logged in to post
-    * And I will be redirected to the `/login` route
- 3. Given that I'm a logged-in nonprofit and
-    * When I'm on the `/posts/new` route
-    * Then I will see a form that allows me to create a new post
- 4. When I try to submit the form without providing an image
-    * Then I will see an error message at the top of the form that displays `Please provide an image your post`
- 5. When I try to submit the form without providing an acceptable image type
-    * Then I will see an error message at the top of the form that displays `Please select an approved image type`
- 6. When I try to submit the form with more than 4 appended images
-    * Then I will see an error message at the top of the form that displays `Maximum of 4 images allowed`
- 7. When I fill out the form and it is successfully submitted
-    * Then I will be redirected to the `/users/:id/posts` route
-
-# Commenting on posts
-
-As a logged-in user, I want to be able to comment on my own and other users' posts.
-
-## Questions
- * What routes will be used for commenting?
-    * The `/comments` route will be used for commenting
- * Will users be prevented from commenting on certain posts?
-    * Users will be able to comment on any post
- * Will users be able to comment an unlimited number of times?
-    * Users will not be limited to a certain number of comments
- * Will users be able to post comments that are not text-only?
-    * Users will only be able to comment with text, (tags), (emojis)
- * Will users be able to comment on their own posts?
-    * Users will be able to comment on their own posts
- * Will users be able to update their comments?
-    * Users will be able to delete their comments, (but not edit)
+    * Order: description of the order (task offered by nonprofit)
+     * Who would be appropriate to apply to fill order
+     * What is required to complete the task and receive the points
+     * 
+    * Applications: information needed by nonprofit to accept/reject application
+    * Reviews: review of the receiver's performance
+     * Did they adequately prepare/complete the task at hand?
+     * Did they earn the karma?
 
 ## Acceptance Criteria
  1. Given that I'm a logged-out user and
-    * When I'm on the `/posts/:id` route
-    * Then I will receive an error that notifies me that I need to be logged in to view the post
-    * And I will be redirected to the `/login` route
- 2. Given that I'm a logged-in user and
-    * When I'm on the `/posts/:id` route
-    * Then I will see an input field below the post where I can fill out the content for a new comment
-    * And I will see a `Post` button that, when clicked, will append my new comment to the list of existing comments on the post
- 3. When the input field is empty
-    * Then the `Post` button will be disabled
- 4. Given that I'm a logged-in user and
-    * I have an existing comment on the post
-    * Then I will see a `Delete` button that, when clicked, will remove the comment from the post's comments section
- 5. Given that I'm a logged-in user 
-    * Then I will be able to see all of the comments associated with a specific post and the users who posted those comments
-      * Include user's username and profile photo with comment
+    * I'm on the `/applications/new` or `/orders/new` route
+     * Then I will receive an error that notifies me that I need to be logged in to post
+     * And I will be redirected to the `/login` route
+ 2. Given that I'm a logged-in nonprofit and
+    * I'm on the `/orders/new` route
+     * Then I will see a form that allows me to create a new order
+    * I'm on the `/reviews/new` route
+     * Then I will see a form that allows me to create a new review
+ 3. Given that I'm a logged-in node and
+    * I'm on the `/applications/new` route
+     * Then I will see a form that allows me to create a new order
+    * I'm on the `/reviews/new` route
+     * Then I will see a form that allows me to create a new review
+ 5. When I try to submit a form without filling out a necessary field
+    * Then I will see an error message at the top of the form that displays `Please provide ___ for the form`
+ 6. When I fill out the form and it is successfully submitted
+    * Then I will be redirected to the `/[reviews/orders/applications]/:id` route to display details about the new submission
 
-# Like photos and comments
+# Search for nonprofits and nodes
 
-As a logged-in user, I want to be able to like posts and comments.
-
-## Questions
- * What routes will be used for liking posts and comments?
-    * The `/likes` route will be used for liking posts and comments
-       * Columns: id, c_or_p, c/p_id, liker_id
- * Will users be able to like multiple times on the same post or comment?
-    * Users will be able to like each unique post or comment once
- * Will users be able to unlike a post or comment that has been liked before?
-    * Users will be able to unlike any post or comment that they have already liked
-
-## Acceptance Criteria
- 1. Given that I'm a logged-in user and
-    * I am on the `/posts/:id` route or the `/` route
-    * I will see a heart icon under each post, and next to each comment, that, when clicked, will turn red and trigger a POST request to the `Likes` table
- 2. When I have already liked a post or comment
-    * Then the red heart icon, when clicked, will turn the heart gray and trigger a DELETE request to the `Likes` table
- 3. Given that I'm a logged-in user
-    * I will be able to see the total number of `Likes` underneath each post and next to each comment
-
-
-# Follows/feed
-
-As a logged-in user, I want to be able to follow other users and see their posts on my feed on the homepage.
-
-## Questions
- * What routes will be used for a user's feed?
-    * The `/` route will be used for each users' feeds
- * What routes will be used for new follows?
-    * The `/follows` route will be used to handle new follows
- * What order will the users' posts be displayed?
-    * The users' posts will be ordered by most recent
- * Will users be able to change the order by which they view posts?
-    * (Users will be able to sort posts by number of likes)
- * Will users be able to follow other users?
-    * Users will be able to follow other users if that user is not currently being followed
- * Will users be able to view their followers?
-    * Users will be able to view all other users that are currently followers
-       * The `/user/:id/followers` route will be used to view all of a particular user's followers
- * Will users be required to accept follow request?
-    * Users will not be required to accept new follow requests
- * Will users be able to unfollow other users?
-    * Users will be able to unfollow other users if that user is currently being followed
-
-## Acceptance Criteria
- 1. Given that I'm a logged-in user and
-    * When I'm on the `/` route
-    * Then there will be a personalized feed including posts from followed users
- 2. When I'm on another user's profile page
-    * Then I will see a `Follow` button near the top of the page that, when clicked, will send a POST request to the `Follows` table
-    * And the `Follow` button will turn gray and be renamed to `Unfollow`, indicating that I have followed the user
- 3. When I have already followed another user
-    * Then the gray `Unfollow` button will, when clicked, turn blue and be renamed to `Follow`
-    * And send a DELETE request to the `Follows` table 
- 4. When I'm on a user's profile page
-    * Then I will see a blue `Followers` button that, when clicked, will redirect me to the `/users/:id/followers` route
-    * And show a list of all followers
- 5. When I'm on a user's profile page
-    * Then I will see a blue `Following` button that, when clicked, will redirect me to the `/users/:id/following` route
-    * And show a list of all users followed
- 
-
-# Search for users (and tags)
-
-As a logged-in user, I want to be able to search for other users (and posts related to a tag)
+As a logged-in node, I want to be able to search for nonprofits and their orders in my area. As a logged-in nonprofit, I want to be able to search for nodes in my area based on skill/experience/activity. 
 
 ## Questions
  * What routes will be used for searching?
-    * The `/search?=` route will be used to search for other users (and tags)
+    * The `/search/nonprofits/?=` route will be used to search for nonprofits and orders 
+    * The `/search/nodes/?=` route will be used to search for nodes with relevant experience/skills/activity
  * What will users see after a search query?
-    * Users will see only a username, profile picture
- * What will happen if you search for a user that does not exist?
-    * Users will see a message that states, `User not found`
- * How will users be able to search for other users?
-    * Users will search for other users by username
+    * Individuals will see relevant nonprofits and orders
+    * Nonprofits will see relevant nodes
+ * What will happen if you search a term with no matching results?
+    * Users will see a message that states, `No results found`
 
 ## Acceptance Criteria
  1. Given that I'm a logged-in user and
-    * When I'm on the `/` route
-    * Then I will see a search bar at the top of the page that I can fill out with a search term
-    * And when I press `Enter`, I will be redirected to the `/search?=` route
- 2. When I'm on the `/search?=` route
-    * Then I will see a list of all users with usernames that match the search query
+    * I'm on the `/` route
+     * Then I will see a search bar at the top of the page that I can fill out with a search term
+     * And when I press `Enter`, I will be redirected to the `/search/[nodes/nonprofits]?=` route
+    * I'm on the `/search/[nodes/nonprofits]?=` route
+     * Then I will see a list of all search results matching the query
+
+# Profiles
+
+As a logged in user, I want to be able to view profiles with information relevant to my experience.
+
+## Questions
+ * What routes will be used for viewing profiles?
+    * The `/nonprofits/:id` route will be used to view a nonprofit's profile
+    * The `/nodes/:id` route will be used to view a node's profile
+    * The `/orders/:id` route will be used to view an order's profile
+    * The `/applications/:id` route will be used to view an application's profile
+    * The `/reviews/:id` route will be used to view a review's profile
+
+## Acceptance Criteria
+ 1. Given that I'm a logged-in user and
+    * I'm on the `/nonprofits/:id` route
+     * Then I will see the nonprofit's profile
+      * Description, stats of orders, [etc.]
+      * List of current orders
+      * History of orders
+    * I'm on the `/nodes/:id` route
+     * Then I will see the node's profile
+      * Skills, experience/karma, stats of applications, [etc.]
+    * I'm on the `/orders/:id` route
+     * Then I will see the order's profile
+      * Description, specific requirements of order, [etc.]
+     * If I'm a node
+      * Then I will be able to click a button to fill out an application form
+       * And if I applied to fill the order
+        * Then I'll be able to click a link to view my application
+     * If I'm the nonprofit who made the order
+      * I will be able to see the applications made to my order and view them via a link
+    * I'm on the `/applications/:id` route
+     * Then I will see the application's profile
+      * Description, application status, responses to requirements of corresponding order, [etc.]
+     * If I'm the nonprofit who made the corresponding order
+      * Then I'll be able to accept/reject the corresponding order
+     * If I'm the node who made the application
+      * Then I'll be able to edit/delete the application
+    * I'm on the `/reviews/:id` route
+     * Then I will see the review's profile
+      * Review text and the relevant data
+
+# Feed
+
+As a logged in user, I want to see a feed of relevant data on the site's main page.
+
+## Questions
+ * What route will be used for viewing the feed?
+    * The `/` route will be used to view the feed
+
+## Acceptance Criteria
+ 1. Given that I'm a logged-in nonprofit 
+    * And I'm on the main feed '/'
+     * Then I will see my open orders and their relevant application data
+      * I will be able to select an option to view a list of open applications
+ 
+
+
+
 
