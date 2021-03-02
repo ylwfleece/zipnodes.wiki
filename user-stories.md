@@ -322,8 +322,13 @@ As a logged in user, I want to see a feed of relevant data on the site's main pa
 ## Acceptance Criteria
  1. Given that I'm a logged-in nonprofit 
     * And I'm on the main feed '/'
-     * Then I will see my open orders and their relevant application data
-      * I will be able to select an option to view a list of open applications
+     * Then I will see my open orders and their relevant application data (sorted by updated date w/ newest at top)
+      * I will be able to select an option to view a list of open applications 
+ 2. Given that I'm a logged-in node
+    * And I'm on the main feed '/'
+     * Then I will see all open orders from nonprofits in my zip code w/ links to their profiles
+
+
  
 
 
