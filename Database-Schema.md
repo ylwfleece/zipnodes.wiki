@@ -12,6 +12,8 @@ Schema of the SQLAlchemy database
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 | zip_code | integer | not null |
+| karma | integer | not null |
+| score | integer | not null |
 * unique constraint on `email`
 * SQLAlchemy `hasMany` `Applications` association
 * SQLAlchemy `hasMany` `Reviews` association
@@ -27,6 +29,7 @@ Schema of the SQLAlchemy database
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 | zip_code | integer | not null |
+| karma | integer | not null |
 * unique constraint on `email`
 * unique constraint on `name`
 * SQLAlchemy `hasMany` `Orders` association
@@ -67,8 +70,7 @@ Schema of the SQLAlchemy database
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
 | application_id    | integer    | not null, foreign key references Applications.id |
-| node_id    | integer    | not null, foreign key references Nodes.id |
-| nonprofit_id | integer | not null, foreign key references Nonprofits.id |
+| reviewee_type    | string    | not null |
 | status | string | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
