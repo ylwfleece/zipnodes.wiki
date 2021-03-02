@@ -247,27 +247,6 @@ As a logged-in nonprofit, I want to be able to post orders and reviews to the we
  6. When I fill out the form and it is successfully submitted
     * Then I will be redirected to the `/[reviews/orders/applications]/:id` route to display details about the new submission
 
-# Search for nonprofits and nodes
-
-As a logged-in node, I want to be able to search for nonprofits and their orders in my area. As a logged-in nonprofit, I want to be able to search for nodes in my area based on skill/experience/activity. 
-
-## Questions
- * What routes will be used for searching?
-    * The `/search/nonprofits/?=` route will be used to search for nonprofits and orders 
-    * The `/search/nodes/?=` route will be used to search for nodes with relevant experience/skills/activity
- * What will users see after a search query?
-    * Individuals will see relevant nonprofits and orders
-    * Nonprofits will see relevant nodes
- * What will happen if you search a term with no matching results?
-    * Users will see a message that states, `No results found`
-
-## Acceptance Criteria
- 1. Given that I'm a logged-in user and
-    * I'm on the `/` route
-     * Then I will see a search bar at the top of the page that I can fill out with a search term
-     * And when I press `Enter`, I will be redirected to the `/search/[nodes/nonprofits]?=` route
-    * I'm on the `/search/[nodes/nonprofits]?=` route
-     * Then I will see a list of all search results matching the query
 
 # Profiles
 
@@ -327,6 +306,30 @@ As a logged in user, I want to see a feed of relevant data on the site's main pa
  2. Given that I'm a logged-in node
     * And I'm on the main feed '/'
      * Then I will see all open orders from nonprofits in my zip code w/ links to their profiles
+
+TENTATIVE:
+
+# Search for nonprofits and nodes
+
+As a logged-in node, I want to be able to search for nonprofits and their orders in my area. As a logged-in nonprofit, I want to be able to search for nodes in my area based on skill/experience/activity. 
+
+## Questions
+ * What routes will be used for searching?
+    * The `/search/nonprofits/?=` route will be used to search for nonprofits and orders 
+    * The `/search/nodes/?=` route will be used to search for nodes with relevant experience/skills/activity
+ * What will users see after a search query?
+    * Individuals will see relevant nonprofits and orders
+    * Nonprofits will see relevant nodes
+ * What will happen if you search a term with no matching results?
+    * Users will see a message that states, `No results found`
+
+## Acceptance Criteria
+ 1. Given that I'm a logged-in user and
+    * I'm on the `/` route
+     * Then I will see a search bar at the top of the page that I can fill out with a search term
+     * And when I press `Enter`, I will be redirected to the `/search/[nodes/nonprofits]?=` route
+    * I'm on the `/search/[nodes/nonprofits]?=` route
+     * Then I will see a list of all search results matching the query
 
 
  
